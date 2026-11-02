@@ -134,7 +134,7 @@ refresh(); setInterval(refresh, 15000);
 
 const server = Bun.serve({
   port: PORT,
-  hostname: "127.0.0.1",
+  hostname: "0.0.0.0",
   async fetch(req) {
     const url = new URL(req.url);
     if (url.pathname === "/api/state") return Response.json(await collectState());

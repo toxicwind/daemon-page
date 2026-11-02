@@ -1,0 +1,6 @@
+{
+  "name": "@mosaic/daemon-page",
+  "version": "0.1.0",
+  "module": "src/server.ts",
+  "scripts": { "start": "bun src/server.ts" }
+}
