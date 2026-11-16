@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 /**
- * daemon-page — the estate status surface (mosaic pen).
+ * daemon-page — the Pens status surface (mosaic pen).
  *
- * ONE aesthetic HTML page: dark glass cards over a live grid of every estate
- * lane, fed by fleet-audit:lane_probe + the squawk board + estate-chat
+ * ONE aesthetic HTML page: dark glass cards over a live grid of every Pens
+ * lane, fed by fleet-audit:lane_probe + the squawk board + Pens-chat
  * presence. Served on the tailscale funnel so the phone sees it anywhere.
  *
  * Endpoints:
@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PORT = Number(process.env.DAEMON_PAGE_PORT ?? 25221);
-const squawkToken = readFileSync("/home/toxic/.config/estate-chat-token", "utf8").trim();
+const squawkToken = readFileSync("/home/toxic/.config/Pens-chat-token", "utf8").trim();
 
 type Lane = { name: string; state: "up" | "down" | "auth" | "degraded"; ms: number; detail?: string };
 type Board = { file: string; status: string; title: string };
@@ -51,7 +51,7 @@ const LANES: Array<[string, string, string?]> = [
 ];
 
 const KEYFILES: Record<string, string> = {
-  SQUAWK: "/home/toxic/.config/estate-chat-token",
+  SQUAWK: "/home/toxic/.config/Pens-chat-token",
   RHODO: "/home/toxic/.tau/rhodochrosite.key",
 };
 
@@ -80,7 +80,7 @@ async function collectState() {
 
 const PAGE = `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>estate / daemon-page</title>
+<title>Pens / daemon-page</title>
 <style>
   :root { --bg:#0b0a08; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.08);
     --up:#8fd18f; --down:#e08f8f; --auth:#e0c98f; --deg:#8fb8e0; --txt:#e8e4dc; --dim:#8a857c; }
@@ -110,7 +110,7 @@ const PAGE = `<!doctype html>
   .agent { font-size:12px; padding:4px 10px; border-radius:99px; background:var(--card); border:1px solid var(--line); }
 </style></head>
 <body>
-<h1>estate <span style="opacity:.4">/</span> daemon-page</h1>
+<h1>Pens <span style="opacity:.4">/</span> daemon-page</h1>
 <div class="sub" id="when">loading…</div>
 <h2>lanes</h2><div class="grid" id="lanes"></div>
 <h2>board</h2><div class="card" id="board"></div>
