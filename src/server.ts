@@ -38,7 +38,7 @@ const probeLane = async (name: string, url: string, expect?: string, headers: Re
 const LANES: Array<[string, string, string?]> = [
   ["squawk-ws", "http://127.0.0.1:25120/v1/state", "SQUAWK"],
   ["thresher", "http://127.0.0.1:25127/api/v1/servers", "SQUAWK"],
-  ["bornite", "http://127.0.0.1:25193/v1/models", "RHODO"],
+  ["local", "http://127.0.0.1:25193/v1/models", "RHODO"],
   ["router-25250", "http://127.0.0.1:25250/health"],
   ["oracle", "http://127.0.0.1:25119/health"],
   ["hindsight", "http://127.0.0.1:25117/health"],
@@ -52,7 +52,7 @@ const LANES: Array<[string, string, string?]> = [
 
 const KEYFILES: Record<string, string> = {
   SQUAWK: "/home/toxic/.config/Pens-chat-token",
-  RHODO: "/home/toxic/.tau/rhodochrosite.key",
+  RHODO: "/home/toxic/.tau/mimetite.key",
 };
 
 async function collectState() {
@@ -134,7 +134,7 @@ refresh(); setInterval(refresh, 15000);
 
 const server = Bun.serve({
   port: PORT,
-  hostname: "0.0.0.0",
+  hostname: "127.0.0.1",
   async fetch(req) {
     const url = new URL(req.url);
     if (url.pathname === "/api/state") return Response.json(await collectState());
